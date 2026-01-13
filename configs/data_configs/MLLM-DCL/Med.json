@@ -1,6 +1,6 @@
 {
-  "train_path": "/data/hongbo_zhao/data/Domain_data/Med/train.json",
-  "test_path": "/data/hongbo_zhao/data/Domain_data/Med/test.json",
-  "train_folder": "/data/hongbo_zhao/data/Domain_data/Med",
-  "test_folder": "/data/hongbo_zhao/data/Domain_data/Med"
+  "train_path": "/gemini/space/telemem/ljx/MLLM-CL/data/domain/Med/train.json",
+  "test_path": "/gemini/space/telemem/ljx/MLLM-CL/data/domain/Med/test.json",
+  "train_folder": "/gemini/space/telemem/ljx/MLLM-CL/data/domain/Med",
+  "test_folder": "/gemini/space/telemem/ljx/MLLM-CL/data/domain/Med"
 }

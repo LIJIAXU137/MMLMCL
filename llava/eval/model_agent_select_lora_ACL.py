@@ -341,7 +341,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--model-base",
         type=str,
-        default="/home/hongbo_zhao/ghy-cl-codebase/llava-v1.5-7b",
+        default="/gemini/space/telemem/ljx/MLLM-CL/checkpoints//llava-v1.5-7b",
     )
     parser.add_argument("--image-folder", type=str, default="")
     parser.add_argument("--question-file", type=str, default="tables/question.jsonl")

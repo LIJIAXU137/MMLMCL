@@ -1,13 +1,15 @@
 {
   "gpu_num": 8,
   "rank": 32,
-  "model_name": "/home/hongbo_zhao/ghy-cl-codebase/llava-v1.5-7b",
-  "mm_projector": "/home/hongbo_zhao/ghy-cl-codebase/llava-v1.5-7b/mm_projector.bin",
-  "previous_model": "/home/hongbo_zhao/ghy-cl-codebase/MCITlib/checkpoints/MLLM-DCL/LLaVA-1.5/MR-LoRA/Task1_llava_lora",
-  "vision_tower": "/home/hongbo_zhao/ghy-cl-codebase/clip-vit-large-patch14-336",
-  "output_dir": "/home/hongbo_zhao/ghy-cl-codebase/MCITlib/checkpoints/MLLM-DCL/LLaVA-1.5/MR-LoRA/Task2_llava_lora",
+  "model_name": "/gemini/space/telemem/ljx/MLLM-CL/checkpoints/LLaVA/Vicuna/llava-7b-v1.5",
+  "mm_projector": "/gemini/space/telemem/ljx/MLLM-CL/checkpoints/LLaVA/Vicuna/llava-7b-v1.5/mm_projector.bin",
+  "previous_model": "/gemini/space/telemem/ljx/MLLM-CL/checkpoints/MRLoRA_Experts/MLLM-DCL/LLaVA-1.5/MR-LoRA/Task1_llava_lora",
+  "vision_tower": "/gemini/space/telemem/ljx/MLLM-CL/checkpoints/LLaVA/clip-vit-large-patch14-336",
+  "output_dir": "/gemini/space/telemem/ljx/MLLM-CL/checkpoints/MRLoRA_Experts/MLLM-DCL/LLaVA-1.5/MR-LoRA/Task2_llava_lora",
   "epoch": 3,
   "batch_size": 4,
   "grad_acc": 2,
-  "lr": 1e-4
+  "lr": 0.0001,
+  "model_path": "/gemini/space/telemem/ljx/MLLM-CL/checkpoints/MRLoRA_Experts/DCL_LLaVA/Task2_llava_lora",
+  "model_base": "/gemini/space/telemem/ljx/MLLM-CL/checkpoints/LLaVA/Vicuna/llava-7b-v1.5"
 }

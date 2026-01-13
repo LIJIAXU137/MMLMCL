@@ -471,7 +471,7 @@ def evaluate(eval_file, **judge_kwargs):
     suffix = eval_file.split(".")[-1]
     storage = eval_file.replace(f".{suffix}", f"_{model}.xlsx")
     tmp_file = eval_file.replace(f".{suffix}", f"_{model}.pkl")
-    nproc = judge_kwargs.pop("nproc", 50)
+    nproc = judge_kwargs.pop("nproc", 8)
     # nproc = 1
 
     if not osp.exists(storage):
@@ -651,5 +651,5 @@ if __name__ == "__main__":
     args = get_args()
 
     if args.result_file is not None:
-        kwargs = {"verbose": True, "retry": 3, "model": "gpt-4o-mini"}
+        kwargs = {"verbose": True, "retry": 10, "model": "gpt-4o-mini"}
         evaluate(args.result_file, **kwargs)

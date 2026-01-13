@@ -24,7 +24,7 @@ else
 fi
 
 if [ ! -n "$4" ] ;then
-    MODELPATH='/home/hongbo_zhao/ghy-cl-codebase/MCITlib/checkpoints/MLLM-DCL/LLaVA-1.5/MR-LoRA-router/Task5_llava_lora'
+    MODELPATH='/gemini/space/telemem/ljx/MLLM-CL/checkpoints/LLaVA/MCITlib/checkpoints/MLLM-DCL/LLaVA-1.5/MR-LoRA-router/Task5_llava_lora'
 else
     MODELPATH=$4
 fi
@@ -45,7 +45,7 @@ IMAGE_FOLDER=$DATA_PATH/$DATASET
 for IDX in $(seq 0 $((CHUNKS-1))); do
     CUDA_VISIBLE_DEVICES=${GPULIST[$IDX]} python -m llava.eval.model_agent_select_lora_DCL \
         --model-path $MODELPATH \
-        --model-base /home/hongbo_zhao/ghy-cl-codebase/llava-v1.5-7b \
+        --model-base /gemini/space/telemem/ljx/MLLM-CL/checkpoints/LLaVA/llava-v1.5-7b \
         --question-file $DATA_PATH/$DATASET/test.json \
         --image-folder $IMAGE_FOLDER  \
         --result-folders $ALL_RESULT_DIR \

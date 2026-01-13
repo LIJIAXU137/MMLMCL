@@ -1,11 +1,11 @@
 # results
 /results
-
+/checkpoints
 # logs
 *.err
 *.out
 *.log
-
+/data
 # macos cache
 **/.DS_Store
 

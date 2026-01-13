@@ -1,5 +1,8 @@
 import logging
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 logging.basicConfig(
     format="[%(asctime)s] %(levelname)s - %(filename)s: %(funcName)s - %(lineno)d: %(message)s",
@@ -371,6 +374,13 @@ class BaseAPI:
                     self.logger.info(
                         f"RetCode: {ret_code}\nAnswer: {answer}\nLog: {log}"
                     )
+
+                if ret_code == 429:
+                    T = (i + 1) * self.wait * 2 + rd.random() * 20
+                    self.logger.info(f"Rate limit reached (429). Waiting for {T:.2f}s before retry {i+1}/{self.retry}")
+                    time.sleep(T)
+                    continue
+
             except Exception as err:
                 if self.verbose:
                     self.logger.error(f"An error occured during try {i}: ")
@@ -449,6 +459,13 @@ class BaseAPI:
                     self.logger.info(
                         f"RetCode: {ret_code}\nAnswer: {answer}\nLog: {log}"
                     )
+                
+                if ret_code == 429:
+                    T = (i + 1) * self.wait * 2 + rd.random() * 20
+                    self.logger.info(f"Rate limit reached (429). Waiting for {T:.2f}s before retry {i+1}/{self.retry}")
+                    time.sleep(T)
+                    continue
+
             except Exception as err:
                 if self.verbose:
                     self.logger.error(f"An error occured during try {i}: ")
@@ -530,7 +547,7 @@ class OpenAIWrapper(BaseAPI):
         self.fail_msg = "Failed to obtain answer via API. "
         self.max_tokens = max_tokens
         self.temperature = temperature
-        self.use_azure = use_azure
+        self.use_azure = use_azure or os.getenv("USE_AZURE", "False").lower() == "true"
 
         if "step" in model:
             env_key = os.environ.get("STEPAI_API_KEY", "")
@@ -557,7 +574,7 @@ class OpenAIWrapper(BaseAPI):
             if key is None:
                 key = env_key
         else:
-            if use_azure:
+            if self.use_azure:
                 env_key = os.environ.get("AZURE_OPENAI_API_KEY", None)
                 assert env_key is not None, (
                     "Please set the environment variable AZURE_OPENAI_API_KEY. "
@@ -572,7 +589,7 @@ class OpenAIWrapper(BaseAPI):
                 env_key = os.environ.get("OPENAI_API_KEY", "")
                 if key is None:
                     key = env_key
-                assert isinstance(key, str) and key.startswith("sk-"), (
+                assert isinstance(key, str), (
                     f"Illegal openai_key {key}. "
                     "Please set the environment variable OPENAI_API_KEY to your openai key. "
                 )
@@ -592,7 +609,7 @@ class OpenAIWrapper(BaseAPI):
             **kwargs,
         )
 
-        if use_azure:
+        if self.use_azure:
             api_base_template = "{endpoint}openai/deployments/{deployment_name}/chat/completions?api-version={api_version}"
             endpoint = os.getenv("AZURE_OPENAI_ENDPOINT", None)
             assert endpoint is not None, (
@@ -727,7 +744,12 @@ class OpenAIWrapper(BaseAPI):
         answer = self.fail_msg
         try:
             resp_struct = json.loads(response.text)
-            answer = resp_struct["choices"][0]["message"]["content"].strip()
+            if "choices" in resp_struct and len(resp_struct["choices"]) > 0:
+                answer = resp_struct["choices"][0]["message"]["content"].strip()
+            elif "error" in resp_struct:
+                err_msg = resp_struct["error"].get("message", "Unknown error")
+                if self.verbose:
+                    self.logger.warning(f"API Error ({response.status_code}): {err_msg}")
         except Exception as err:
             if self.verbose:
                 self.logger.error(f"{type(err)}: {err}")

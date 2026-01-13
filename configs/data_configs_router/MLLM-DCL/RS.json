@@ -1,6 +1,6 @@
 {
-  "train_path": "/data/hongbo_zhao/data/Domain_data/router_json_20/task1.json",
-  "test_path": "/data/hongbo_zhao/data/Domain_data/RS/test.json",
-  "train_folder": "/data/hongbo_zhao/data/Domain_data",
-  "test_folder": "/data/hongbo_zhao/data/Domain_data/RS"
+  "train_path": "/gemini/space/telemem/ljx/MLLM-CL/data/domain/router_json_20/task1.json",
+  "test_path": "/gemini/space/telemem/ljx/MLLM-CL/data/domain/RS/test.json",
+  "train_folder": "/gemini/space/telemem/ljx/MLLM-CL/data/domain",
+  "test_folder": "/gemini/space/telemem/ljx/MLLM-CL/data/domain/RS"
 }

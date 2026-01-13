@@ -1,0 +1,6 @@
+{
+  "gpu_num": 8,
+  "stage": "InternVL-LoRA-task4",
+  "model_path": "/gemini/space/telemem/ljx/MLLM-CL/checkpoints/MRLoRA_Experts/DCL_InternVL/Task4_internvl_lora",
+  "model_base": "/gemini/space/telemem/ljx/MLLM-CL/checkpoints/InternVL-Chat-ViT-6B-Vicuna-7B"
+}

@@ -1,6 +1,6 @@
 {
   "gpu_num": 8,
   "stage": "LoRA-task1",
-  "model_path": "/home/hongbo_zhao/ghy-cl-codebase/MCITlib/checkpoints/MLLM-ACL/LLaVA-1.5/MR-LoRA/Task1_llava_lora",
-  "model_base": "/home/hongbo_zhao/ghy-cl-codebase/llava-v1.5-7b"
+  "model_path": "/gemini/space/telemem/ljx/MLLM-CL/checkpoints/MRLoRA_Experts/ACL_LLaVA/Task1_llava_lora",
+  "model_base": "/gemini/space/telemem/ljx/MLLM-CL/checkpoints/LLaVA/Vicuna/llava-7b-v1.5"
 }

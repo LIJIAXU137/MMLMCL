@@ -1,6 +1,7 @@
 import os
 
 from .clip_encoder import CLIPVisionTower
+from .intern_encoder import InternVisionTower
 
 
 def build_vision_tower(vision_tower_cfg, **kwargs):
@@ -10,6 +11,9 @@ def build_vision_tower(vision_tower_cfg, **kwargs):
         getattr(vision_tower_cfg, "vision_tower", None),
     )
     is_absolute_path_exists = os.path.exists(vision_tower)
+    if "InternViT" in vision_tower:
+        return InternVisionTower(vision_tower, args=vision_tower_cfg, **kwargs)
+
     if (
         is_absolute_path_exists
         or vision_tower.startswith("openai")

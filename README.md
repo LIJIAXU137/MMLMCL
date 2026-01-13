@@ -60,7 +60,9 @@ pip install -e .
 ```
 
 3. Install additional packages for training cases
+
 ```
+pip install -e .
 pip install -e ".[train]" -i https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
 conda install git
 pip install flash-attn==2.7.0.post2 --no-build-isolation -i https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
